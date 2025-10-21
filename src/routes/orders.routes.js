@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { listOrders, getOrder, createOrder, addServiceToOrder, updateOrderStatus, deleteOrder } from "../controllers/orders.controller.js";
+import { validateOrderCreate, validateOrderServiceAdd } from "../validators/orders.schema.js";
+const router = Router();
+router.get("/", listOrders);
+router.get("/:id", getOrder);
+router.post("/", validateOrderCreate, createOrder);
+router.post("/:id/services", validateOrderServiceAdd, addServiceToOrder);
+router.put("/:id/status", updateOrderStatus);
+router.delete("/:id", deleteOrder);
+export default router;

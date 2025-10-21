@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { listCars, getCar, createCar, updateCar, deleteCar } from "../controllers/cars.controller.js";
+import { validateCar } from "../validators/cars.schema.js";
+const router = Router();
+router.get("/", listCars);
+router.get("/:id", getCar);
+router.post("/", validateCar, createCar);
+router.put("/:id", validateCar, updateCar);
+router.delete("/:id", deleteCar);
+export default router;

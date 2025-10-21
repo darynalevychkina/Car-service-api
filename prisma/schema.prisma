@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id         Int      @id @default(autoincrement())
+  full_name  String
+  phone      String
+  email      String?
+  address    String?
+  created_at DateTime @default(now())
+  cars       Car[]
+  orders     Order[]
+}
+
+model Car {
+  id           Int     @id @default(autoincrement())
+  clientId     Int
+  brand        String
+  model        String
+  vin          String  @unique
+  year         Int
+  plate_number String
+  client       Client  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  orders       Order[]
+}
+
+model Mechanic {
+  id             Int     @id @default(autoincrement())
+  full_name      String
+  specialization String
+  phone          String
+  email          String?
+  orders         Order[]
+}
+
+model Service {
+  id            Int            @id @default(autoincrement())
+  name          String
+  description   String?
+  price         Decimal        @db.Decimal(10, 2)
+  orderServices OrderService[]
+}
+
+model Order {
+  id            Int            @id @default(autoincrement())
+  clientId      Int
+  carId         Int
+  mechanicId    Int
+  status        String         @default("pending")
+  total_price   Decimal        @db.Decimal(10, 2)
+  created_at    DateTime       @default(now())
+  car           Car            @relation(fields: [carId], references: [id], onDelete: Cascade)
+  client        Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  mechanic      Mechanic       @relation(fields: [mechanicId], references: [id], onDelete: SetNull)
+  orderServices OrderService[]
+}
+
+model OrderService {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  serviceId Int
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2)
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  service   Service @relation(fields: [serviceId], references: [id])
+}

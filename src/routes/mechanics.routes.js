@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { listMechanics, getMechanic, createMechanic, updateMechanic, deleteMechanic } from "../controllers/mechanics.controller.js";
+import { validateMechanic } from "../validators/mechanics.schema.js";
+const router = Router();
+router.get("/", listMechanics);
+router.get("/:id", getMechanic);
+router.post("/", validateMechanic, createMechanic);
+router.put("/:id", validateMechanic, updateMechanic);
+router.delete("/:id", deleteMechanic);
+export default router;

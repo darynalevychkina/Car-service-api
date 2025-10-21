@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { listClients, getClient, createClient, updateClient, deleteClient } from "../controllers/clients.controller.js";
+import { validateClient } from "../validators/clients.schema.js";
+const router = Router();
+router.get("/", listClients);
+router.get("/:id", getClient);
+router.post("/", validateClient, createClient);
+router.put("/:id", validateClient, updateClient);
+router.delete("/:id", deleteClient);
+export default router;
